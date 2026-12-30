@@ -43,7 +43,7 @@ export class ResetPasswordCard extends MultiPageCard {
 
         if (response.Status == H.StatusCode.InternalServerError) {
             this.reset_new.SetValidation(false, "There was a problem with the server.");
-        } else if (response.Data["validation_errors"][0]["message"] == "The provided password reset token is incorrect, expired, or already used.") {
+        } else if (response.Status == H.StatusCode.BadRequest && response.ResponseObject && response.ResponseObject.Code == "users-0013") {
             this.reset_new.SetValidation(false, "Unable to change password. Invalid, expired, or already used password reset token.");
         } else {
             console.log(response);
